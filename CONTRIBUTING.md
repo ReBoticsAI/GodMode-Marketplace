@@ -66,6 +66,18 @@ on GitHub Actions before merge:
 Reusable workflow:
 `ReBoticsAI/GodMode-Marketplace/.github/workflows/reusable-plugin-verify.yml`
 
+`godmode_ref` is required. Pin it to the GodMode core release you tested against.
+
+## AI Elements and capability contract
+
+Plugin intake runs `scripts/verify-plugin-intake.mjs` after the plugin's own validate step:
+
+- Web bundles must import `@godmode/web-host` and must not import `@/components/ui`.
+- Web bundles must externalize React, React DOM, and the JSX runtime. Bundling React fails.
+- Legacy `rounded-md border border-border` rows and `shadow-sm` card shells warn while existing listings migrate.
+- Every `objectTypes` definition must appear in `capabilities.records.names`.
+- Bridge plugins must declare at least one `capabilities.tools.names` or `capabilities.records.names` entry.
+
 Intake CI does **not** replace buyer Bridge install pins or runtime capability
 grants in GodMode core. Those remain separate trust layers.
 

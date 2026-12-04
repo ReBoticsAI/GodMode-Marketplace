@@ -12,9 +12,13 @@ on:
     inputs:
       godmode_ref:
         description: GodMode core git ref (tag or commit) for @godmode/plugin-api contract
+        required: true
+        type: string
+      marketplace_ref:
+        description: GodMode-Marketplace ref for intake scripts. Pin this to the same ref as the uses: line.
         required: false
         type: string
-        default: v0.9.1
+        default: main
       plugin_path:
         description: Checkout path for the calling plugin repository
         required: false
@@ -61,6 +65,13 @@ jobs:
           repository: ReBoticsAI/GodMode
           ref: ${{ inputs.godmode_ref }}
           path: ${{ inputs.godmode_path }}
+
+      - name: Check out Marketplace intake scripts
+        uses: actions/checkout@v4
+        with:
+          repository: ReBoticsAI/GodMode-Marketplace
+          ref: ${{ inputs.marketplace_ref }}
+          path: .marketplace
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -118,6 +129,9 @@ jobs:
       - name: Run plugin validate
         working-directory: ${{ inputs.plugin_path }}
         run: npm run ${{ inputs.validate_script }}
+
+      - name: Check AI Elements and agent capabilities
+        run: node .marketplace/scripts/verify-plugin-intake.mjs "${{ inputs.plugin_path }}"
 
       - name: Record plugin SHA
         id: meta

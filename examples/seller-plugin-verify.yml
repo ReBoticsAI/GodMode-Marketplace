@@ -20,7 +20,9 @@ jobs:
   verify:
     uses: ReBoticsAI/GodMode-Marketplace/.github/workflows/reusable-plugin-verify.yml@main
     with:
-      # Pin GodMode core to a release the plugin was tested against.
-      godmode_ref: v0.9.1
+      # Required: pin GodMode core to the release the plugin was tested against.
+      godmode_ref: v1.0.1-nightly.20261203.07389b16f9e3
+      # Pin to the same Marketplace ref as the uses: line above.
+      marketplace_ref: main
       validate_script: validate
       artifact_glob: dist/**

@@ -28,7 +28,7 @@ Private / operator catalogs stay under **Marketplace → Local** in the app.
 
 | Layer | Where | Role |
 |-------|-------|------|
-| **Intake verify** (this repo) | GitHub Actions reusable workflow | Build + manifest checks before Community listing |
+| **Intake verify** (this repo) | GitHub Actions reusable workflow | Build, manifest, AI Elements, and capability checks before Community listing |
 | **Buyer install pin** | GodMode Bridge | Install only the catalog `pluginRef` / digest |
 | **Runtime capabilities** | GodMode Bridge | Network / tools / records deny-by-default |
 
